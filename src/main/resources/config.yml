@@ -1,0 +1,50 @@
+game:
+  role-seconds: 3
+  restrict-commands: true
+  countdown-seconds: 3
+  first-kill-cooldown-seconds: 60
+  kill-cooldown-seconds: 25
+  blindness-seconds: 20
+  gather-seconds: 25
+  voting-seconds: 35
+  meeting-cooldown-seconds: 60
+  task-reset-after-exit-seconds: 25
+
+tower:
+  world: ''
+  x: 0
+  y: 0
+  z: 0
+  height: 18
+  block: CHISELED_STONE_BRICKS
+
+sabotage:
+  cooldown-seconds: 120
+  digs-required: 25
+  lamp-restore-ticks: 10
+  plate-hold-seconds: 3
+  zone:
+    world: ''
+    x1: 0
+    y1: 0
+    z1: 0
+    x2: 0
+    y2: 0
+    z2: 0
+
+house:
+  world: ''
+  x1: 0
+  y1: 0
+  z1: 0
+  x2: 0
+  y2: 0
+  z2: 0
+
+meeting-button:
+  world: ''
+  x: 0
+  y: 0
+  z: 0
+
+tasks: []

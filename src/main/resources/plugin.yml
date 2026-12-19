@@ -1,0 +1,20 @@
+name: AmongTasks
+version: 2.2.0
+main: ru.amongtasks.AmongTasks
+api-version: '26.1'
+softdepend: [AuthMe]
+description: Server-only AmongTasks traitor mode.
+commands:
+  startas:
+    description: Start the traitor game.
+    permission: amongtasks.admin
+  as:
+    description: Configure and control the traitor game.
+  asvote:
+    description: Vote for a player or skip during a meeting.
+  astasks:
+    description: Show your assigned tasks.
+permissions:
+  amongtasks.admin:
+    description: Manage the traitor game.
+    default: op

@@ -1,0 +1,35 @@
+plugins {
+    id 'java'
+}
+
+group = 'ru.amongtasks'
+version = '2.2.0'
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+// Use the API jars already supplied by a Paper installation, or local copies in libs.
+def paperDir = providers.gradleProperty('paperDir').orElse(providers.environmentVariable('PAPER_DIR'))
+def apiJars = fileTree('libs') { include '**/*.jar' }
+if (paperDir.isPresent()) {
+    def server = file(paperDir.get())
+    apiJars = apiJars + fileTree(new File(server, 'libraries')) { include '**/*.jar' }
+    apiJars = apiJars + fileTree(new File(server, 'plugins')) { include 'AuthMe-*-Paper.jar' }
+}
+
+dependencies {
+    compileOnly apiJars
+}
+
+tasks.named('compileJava') {
+    options.encoding = 'UTF-8'
+    options.release = 25
+    options.compilerArgs.add('-proc:none')
+    options.debugOptions.debugLevel = 'source,lines'
+    doFirst {
+        if (classpath.isEmpty()) {
+            throw new GradleException('Provide Paper libraries and AuthMe using -PpaperDir=<server> or libs/. See README.md.')
+        }
+    }
+}
